@@ -1,12 +1,22 @@
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  --yellow: #fdcb40;
   --maroon: #9e1b1b;
-  --text: #1a1a1a;
-  --muted: #6b6b6b;
-  --btn: #111;
+  --ink: #17120f;
+  --muted: #6f6761;
+  --line: #e8e3dc;
+  --tint: #fff7de;
+  --font: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -15,9 +25,11 @@ body {
   display: flex;
   flex-direction: column;
   background: #fff;
-  color: var(--text);
-  border-top: 4px solid #fdcb40;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  border-top: 4px solid var(--yellow);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -29,38 +41,112 @@ main {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 48px 24px;
+  padding: 40px 20px 32px;
 }
 
 .mark {
-  width: 72px;
-  height: 72px;
-  border-radius: 16px;
-  margin-bottom: 28px;
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
+  margin-bottom: 24px;
 }
 
 h1 {
-  font-size: clamp(1.6rem, 4.5vw, 2.25rem);
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  max-width: 18em;
+  font-size: clamp(1.75rem, 5.2vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
 .lead {
-  margin-top: 12px;
+  margin-top: 10px;
   color: var(--muted);
-  font-size: 1.0625rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* ---- app chooser ---- */
+.apps {
+  width: 100%;
+  max-width: 400px;
+  margin-top: 32px;
+}
+
+.apps input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: #f4f1ec;
+  border-radius: 12px;
+}
+
+.tabs label {
+  padding: 11px 8px;
+  border-radius: 9px;
+  font-size: .9375rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color .15s, color .15s, box-shadow .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tabs label:hover { color: var(--ink); }
+
+#pick-customer:checked ~ .tabs label[for="pick-customer"],
+#pick-merchant:checked ~ .tabs label[for="pick-merchant"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(23, 18, 15, .12), 0 0 0 1px rgba(23, 18, 15, .04);
+}
+
+#pick-customer:focus-visible ~ .tabs label[for="pick-customer"],
+#pick-merchant:focus-visible ~ .tabs label[for="pick-merchant"] {
+  outline: 3px solid var(--maroon);
+  outline-offset: 2px;
+}
+
+/* ---- panels ---- */
+.panels { margin-top: 28px; }
+
+.panel { display: none; }
+#pick-customer:checked ~ .panels #panel-customer,
+#pick-merchant:checked ~ .panels #panel-merchant {
+  display: block;
+  animation: rise .25s ease-out;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.panel h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.panel p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: .9375rem;
 }
 
 .stores {
-  margin-top: 36px;
+  margin-top: 22px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: 100%;
-  max-width: 280px;
 }
 
 .btn {
@@ -68,43 +154,71 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 56px;
-  padding: 8px 22px;
-  background: var(--btn);
+  min-height: 58px;
+  padding: 8px 20px;
+  background: #111;
   color: #fff;
   text-decoration: none;
-  border-radius: 10px;
-  font-size: 1.25rem;
-  font-weight: 600;
+  border-radius: 12px;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.1;
   text-align: left;
   white-space: nowrap;
   transition: background-color .15s;
 }
 
-.btn:hover { background: #333; }
-.btn:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
+.btn:hover { background: #2e2a27; }
 .btn:active { background: #000; }
+.btn:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
 
-.btn svg { width: 28px; height: 28px; fill: currentColor; flex: none; }
-.btn small { display: block; font-size: .6875rem; font-weight: 400; letter-spacing: .02em; opacity: .85; }
+.btn svg { width: 26px; height: 26px; fill: currentColor; flex: none; }
+
+.btn small {
+  display: block;
+  font-size: .6875rem;
+  font-weight: 500;
+  letter-spacing: .03em;
+  opacity: .8;
+  margin-bottom: 1px;
+}
 
 footer {
-  padding: 20px 24px 24px;
+  padding: 16px 20px 24px;
   text-align: center;
   font-size: .8125rem;
+  font-weight: 500;
   color: var(--muted);
 }
 
+/* tablets and up: buttons side by side */
 @media (min-width: 640px) {
-  .stores { flex-direction: row; max-width: none; width: auto; gap: 16px; }
-  .btn { min-width: 220px; }
+  main { padding: 56px 32px 40px; }
+  .mark { width: 72px; height: 72px; border-radius: 17px; margin-bottom: 28px; }
+  .apps { max-width: 520px; margin-top: 40px; }
+  .tabs label { padding: 12px 8px; font-size: 1rem; }
+  .panels { margin-top: 36px; }
+  .panel h2 { font-size: 1.375rem; }
+  .panel p { font-size: 1rem; }
+  .stores { flex-direction: row; gap: 14px; margin-top: 26px; }
+  .btn { flex: 1; }
 }
 
-@media (max-height: 480px) and (orientation: landscape) {
-  main { justify-content: flex-start; padding-top: 24px; }
-  .mark { margin-bottom: 16px; }
-  .stores { margin-top: 24px; flex-direction: row; max-width: none; width: auto; }
+/* very small phones */
+@media (max-width: 360px) {
+  .btn { font-size: 1.0625rem; padding: 8px 14px; }
 }
 
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+/* short landscape phones */
+@media (max-height: 520px) and (orientation: landscape) {
+  main { justify-content: flex-start; padding-top: 20px; }
+  .mark { width: 48px; height: 48px; margin-bottom: 12px; }
+  .apps { margin-top: 20px; }
+  .panels { margin-top: 18px; }
+  .stores { flex-direction: row; margin-top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .tabs label, .btn { animation: none !important; transition: none !important; }
+}

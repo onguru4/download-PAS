@@ -17,7 +17,14 @@ Live address: https://download-three-pi.vercel.app/
 
 ## Store links
 
-Edit the two `href` values in `index.html`.
+The page has two apps, Customer and Store owner, each with an App Store and a Google Play link.
+Edit the four `href` values in `index.html`.
+
+A tab can be opened directly with `/#customer` or `/#store-owner`.
+
+## Font
+
+Manrope (SIL Open Font License), self-hosted in `assets/fonts/`.
 
 ## QR code
 

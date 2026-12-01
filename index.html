@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pick At Store – Download the app</title>
   <meta name="description" content="Download the Pick At Store customer app or the Pick At Store Merchant app for iPhone and Android.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#fdcc3f">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:title" content="Pick At Store – Download the app">
@@ -16,18 +16,29 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <main>
-    <img class="mark" src="assets/logo-144.png" alt="Pick At Store" width="64" height="64">
+  <header class="hero">
+    <img class="mark" src="assets/logo-hero.png" alt="Pick At Store" width="120" height="120">
+  </header>
+
+  <main class="sheet">
     <h1>Get the Pick At Store app</h1>
-    <p class="lead">Choose the app that fits you.</p>
+    <p class="lead">Choose how you use Pick At Store.</p>
 
     <div class="apps">
       <input type="radio" name="app" id="pick-customer" value="customer" checked>
       <input type="radio" name="app" id="pick-merchant" value="merchant">
 
-      <div class="tabs" role="presentation">
-        <label for="pick-customer">Customer</label>
-        <label for="pick-merchant">Store owner</label>
+      <div class="choices">
+        <label for="pick-customer">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 11.2a1.5 1.5 0 0 1-1.5 1.3H8a1.5 1.5 0 0 1-1.5-1.3L5.5 8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+          <span class="name">Customer</span>
+          <span class="hint">I want to order</span>
+        </label>
+        <label for="pick-merchant">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5 5 4.5h14l1.500 5"/><path d="M3.5 9.5a2.500 2.500 0 0 0 5 0 2.500 2.500 0 0 0 5 0 2.500 2.500 0 0 0 5 0 2.500 2.500 0 0 0 2 0"/><path d="M5 12.500V20h14v-7.500"/><path d="M10 20v-4.500h4V20"/></svg>
+          <span class="name">Store owner</span>
+          <span class="hint">I run a store</span>
+        </label>
       </div>
 
       <div class="panels">

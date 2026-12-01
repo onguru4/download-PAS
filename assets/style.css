@@ -11,8 +11,6 @@
   --maroon: #9e1b1b;
   --ink: #17120f;
   --muted: #6f6761;
-  --line: #e6e0d6;
-  --tint: #fff6d9;
   --font: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -37,28 +35,28 @@ body {
   background: var(--yellow);
   display: flex;
   justify-content: center;
-  padding: calc(14px + env(safe-area-inset-top)) 20px 44px;
+  padding: calc(24px + env(safe-area-inset-top)) 20px 60px;
 }
 
 .mark {
-  width: 76px;
-  height: 76px;
+  width: 104px;
+  height: 104px;
 }
 
 /* ---- white sheet overlapping the header ---- */
 .sheet {
   width: 100%;
   max-width: 560px;
-  margin: -28px auto 0;
+  margin: -32px auto 0;
   flex: 1 0 auto;
   background: #fff;
   border-radius: 28px 28px 0 0;
-  padding: 22px 20px 12px;
+  padding: 32px 20px 12px;
   text-align: center;
 }
 
 h1 {
-  font-size: clamp(1.375rem, 6.4vw, 2.125rem);
+  font-size: clamp(1.5rem, 7vw, 2.125rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -66,160 +64,19 @@ h1 {
 }
 
 .lead {
-  margin-top: 4px;
+  margin-top: 8px;
   color: var(--muted);
-  font-size: .9375rem;
-  font-weight: 500;
-}
-
-/* ---- choice cards ---- */
-.apps { margin-top: 18px; }
-
-.apps input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.choices {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.choices label {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-areas:
-    "tile radio"
-    "name name"
-    "hint hint";
-  align-items: start;
-  padding: 12px 12px 13px;
-  text-align: left;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: border-color .15s, box-shadow .15s, transform .1s;
-}
-
-.choices label:hover { border-color: #cdc5b8; }
-.choices label:active { transform: scale(.985); }
-
-.tile {
-  grid-area: tile;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  margin-bottom: 10px;
-  border-radius: 11px;
-  background: #f4f1ec;
-  transition: background-color .15s;
-}
-
-.tile svg {
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: #5f5852;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke .15s;
-}
-
-.radio {
-  grid-area: radio;
-  justify-self: end;
-  width: 20px;
-  height: 20px;
-  border: 1.5px solid #cdc5b8;
-  border-radius: 50%;
-  background: #fff;
-  transition: border-color .15s, background-color .15s, box-shadow .15s;
-}
-
-.name {
-  grid-area: name;
   font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.3;
-}
-
-.hint {
-  grid-area: hint;
-  margin-top: 1px;
-  font-size: .8125rem;
   font-weight: 500;
-  color: var(--muted);
-  line-height: 1.35;
 }
 
-/* chosen card */
-#pick-customer:checked ~ .choices label[for="pick-customer"],
-#pick-merchant:checked ~ .choices label[for="pick-merchant"] {
-  border-color: var(--maroon);
-  box-shadow: 0 0 0 1px var(--maroon), 0 6px 16px rgba(158, 27, 27, .10);
-}
-
-#pick-customer:checked ~ .choices label[for="pick-customer"] .tile,
-#pick-merchant:checked ~ .choices label[for="pick-merchant"] .tile { background: var(--maroon); }
-
-#pick-customer:checked ~ .choices label[for="pick-customer"] .tile svg,
-#pick-merchant:checked ~ .choices label[for="pick-merchant"] .tile svg { stroke: #fff; }
-
-#pick-customer:checked ~ .choices label[for="pick-customer"] .radio,
-#pick-merchant:checked ~ .choices label[for="pick-merchant"] .radio {
-  border-color: var(--maroon);
-  background: var(--maroon);
-  box-shadow: inset 0 0 0 4px #fff;
-}
-
-#pick-customer:focus-visible ~ .choices label[for="pick-customer"],
-#pick-merchant:focus-visible ~ .choices label[for="pick-merchant"] {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
-
-/* ---- panels ---- */
-.panels { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
-
-.panel { display: none; }
-#pick-customer:checked ~ .panels #panel-customer,
-#pick-merchant:checked ~ .panels #panel-merchant {
-  display: block;
-  animation: rise .25s ease-out;
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: none; }
-}
-
-.panel h2 {
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
-}
-
-.panel p {
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: .875rem;
-}
-
+/* ---- store badges ---- */
 .stores {
-  margin-top: 16px;
+  margin-top: 28px;
   display: flex;
-  flex-direction: row;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .badge {
@@ -231,8 +88,7 @@ h1 {
 
 .badge img {
   display: block;
-  /* both badges share one row; height scales so they always fit the width */
-  height: min(54px, calc((100vw - 52px) / 6.35));
+  height: 56px;
   width: auto;
 }
 
@@ -241,64 +97,46 @@ h1 {
 .badge:focus-visible { outline: 3px solid var(--maroon); outline-offset: 4px; }
 
 footer {
-  padding: 8px 20px calc(14px + env(safe-area-inset-bottom));
+  padding: 8px 20px calc(16px + env(safe-area-inset-bottom));
   text-align: center;
   font-size: .8125rem;
   font-weight: 500;
   color: var(--muted);
 }
 
+/* ---- phones: header takes a share of the screen, content sits centred below ---- */
+@media (max-width: 639px) {
+  .hero {
+    min-height: 38vh;
+    min-height: 38dvh;
+    align-items: center;
+    padding-top: calc(16px + env(safe-area-inset-top));
+    padding-bottom: 44px;
+  }
+  .mark { width: clamp(96px, 15dvh, 136px); height: auto; aspect-ratio: 1; }
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 8dvh;
+  }
+}
+
 /* ---- tablets and up ---- */
 @media (min-width: 640px) {
-  .hero { padding: 44px 32px 96px; }
+  .hero { padding: 48px 32px 96px; }
   .mark { width: 136px; height: 136px; }
   .sheet {
     margin-top: -56px;
     border-radius: 28px;
-    padding: 44px 44px 40px;
+    padding: 52px 44px 48px;
     box-shadow: 0 12px 40px rgba(23, 18, 15, .10), 0 0 0 1px rgba(23, 18, 15, .04);
     flex: 0 0 auto;
   }
-  body { padding-bottom: 0; }
   footer { margin-top: auto; padding-top: 40px; }
-  .apps { margin-top: 32px; }
-  .choices { gap: 16px; }
-  .choices label { padding: 18px 18px 18px; }
-  .tile { width: 44px; height: 44px; margin-bottom: 18px; }
-  .tile svg { width: 24px; height: 24px; }
-  .name { font-size: 1.0625rem; }
-  .hint { font-size: .875rem; }
-  .panels { margin-top: 32px; padding-top: 32px; }
-  .panel h2 { font-size: 1.375rem; }
-  .panel p { font-size: 1rem; }
-  .stores { flex-direction: row; justify-content: center; gap: 18px; margin-top: 26px; }
+  .lead { font-size: 1.0625rem; }
+  .stores { flex-direction: row; justify-content: center; gap: 18px; margin-top: 36px; }
   .badge img { height: 58px; }
-}
-
-/* phones with room to spare get more breathing space */
-@media (max-width: 639px) and (min-height: 700px) {
-  .hero { padding-bottom: 56px; }
-  .mark { width: 92px; height: 92px; }
-  .sheet { padding-top: 28px; }
-  .apps { margin-top: 24px; }
-  .tile { width: 38px; height: 38px; margin-bottom: 12px; }
-  .tile svg { width: 21px; height: 21px; }
-  .panels { margin-top: 22px; padding-top: 22px; }
-  .panel p { font-size: .9375rem; }
-  .stores { margin-top: 20px; }
-}
-
-@media (max-width: 639px) and (min-height: 800px) {
-  .hero { padding-top: calc(28px + env(safe-area-inset-top)); padding-bottom: 68px; }
-  .mark { width: 108px; height: 108px; }
-  .sheet { margin-top: -36px; padding-top: 34px; }
-  h1 { font-size: clamp(1.5rem, 6.8vw, 2rem); }
-  .lead { margin-top: 6px; font-size: 1rem; }
-  .apps { margin-top: 30px; }
-  .choices label { padding: 14px 14px 15px; }
-  .panels { margin-top: 28px; padding-top: 28px; }
-  .panel h2 { font-size: 1.25rem; }
-  .stores { margin-top: 24px; }
 }
 
 /* phones held sideways */
@@ -307,17 +145,12 @@ footer {
   .mark { width: 52px; height: 52px; }
   .lead { display: none; }
   h1 { font-size: 1.375rem; }
-  .sheet { margin-top: -28px; padding: 18px 32px 18px; max-width: 640px; }
-  .apps { margin-top: 14px; }
-  .choices label { padding: 10px 14px; }
-  .tile { width: 32px; height: 32px; margin-bottom: 6px; }
-  .panels { margin-top: 12px; padding-top: 12px; }
-  .panel p { display: none; }
-  .stores { margin-top: 12px; }
+  .sheet { margin-top: -28px; padding: 20px 32px 18px; max-width: 640px; }
+  .stores { margin-top: 16px; }
   .badge img { height: 46px; }
   footer { padding-top: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel, .choices label, .tile, .radio, .badge { animation: none !important; transition: none !important; }
+  .badge { transition: none; }
 }

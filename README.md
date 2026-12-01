@@ -17,10 +17,7 @@ Live address: https://download-three-pi.vercel.app/
 
 ## Store links
 
-The page has two apps, Customer and Store owner, each with an App Store and a Google Play link.
-Edit the four `href` values in `index.html`.
-
-A tab can be opened directly with `/#customer` or `/#store-owner`.
+Edit the two `href` values in `index.html` (App Store and Google Play).
 
 ## Store badges
 

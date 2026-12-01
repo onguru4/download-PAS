@@ -19,6 +19,11 @@ Live address: https://download-three-pi.vercel.app/
 
 Edit the two `href` values in `index.html` (App Store and Google Play).
 
+## Address
+
+The live address is written into the share-preview tags in `index.html` (`canonical`, `og:url`,
+`og:image`). If the address ever changes, update those and regenerate the QR code.
+
 ## Store badges
 
 The official App Store and Google Play badges are in `assets/badges/`. Apple and Google

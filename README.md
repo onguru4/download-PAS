@@ -22,6 +22,11 @@ Edit the four `href` values in `index.html`.
 
 A tab can be opened directly with `/#customer` or `/#store-owner`.
 
+## Store badges
+
+The official App Store and Google Play badges are in `assets/badges/`. Apple and Google
+require these to be used unmodified and at a matching height; see their marketing guidelines.
+
 ## Font
 
 Manrope (SIL Open Font License), self-hosted in `assets/fonts/`.

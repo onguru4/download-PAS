@@ -183,47 +183,29 @@ h1 {
 }
 
 .stores {
-  margin-top: 20px;
+  margin-top: 22px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-.btn {
-  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 58px;
-  padding: 8px 20px;
-  background: #111;
-  color: #fff;
-  text-decoration: none;
-  border-radius: 14px;
-  font-size: 1.1875rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-  text-align: left;
-  white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color .15s, transform .1s;
+  gap: 14px;
 }
 
-.btn:hover { background: #2e2a27; }
-.btn:active { background: #000; transform: scale(.985); }
-.btn:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
-
-.btn svg { width: 26px; height: 26px; fill: currentColor; flex: none; }
-
-.btn small {
+.badge {
   display: block;
-  font-size: .6875rem;
-  font-weight: 500;
-  letter-spacing: .03em;
-  opacity: .8;
-  margin-bottom: 1px;
+  border-radius: 10px;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s, opacity .15s;
 }
+
+.badge img {
+  display: block;
+  height: 54px;
+  width: auto;
+}
+
+.badge:hover { opacity: .88; }
+.badge:active { transform: scale(.97); }
+.badge:focus-visible { outline: 3px solid var(--maroon); outline-offset: 4px; }
 
 footer {
   padding: 12px 20px calc(24px + env(safe-area-inset-bottom));
@@ -252,14 +234,13 @@ footer {
   .panels { margin-top: 32px; padding-top: 32px; }
   .panel h2 { font-size: 1.375rem; }
   .panel p { font-size: 1rem; }
-  .stores { flex-direction: row; gap: 14px; margin-top: 24px; }
-  .btn { flex: 1; }
+  .stores { flex-direction: row; justify-content: center; gap: 18px; margin-top: 26px; }
+  .badge img { height: 58px; }
 }
 
 /* very small phones */
 @media (max-width: 360px) {
   .sheet { padding-left: 16px; padding-right: 16px; }
-  .btn { font-size: 1.0625rem; padding: 8px 14px; }
 }
 
 /* short landscape phones */
@@ -267,9 +248,10 @@ footer {
   .hero { padding: 16px 20px 56px; }
   .mark { width: 64px; height: 64px; }
   .sheet { margin-top: -32px; padding-top: 20px; }
-  .stores { flex-direction: row; }
+  .stores { flex-direction: row; justify-content: center; }
+  .badge img { height: 46px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel, .choices label, .choices label::after, .btn, .ico { animation: none !important; transition: none !important; }
+  .panel, .choices label, .choices label::after, .badge, .ico { animation: none !important; transition: none !important; }
 }
